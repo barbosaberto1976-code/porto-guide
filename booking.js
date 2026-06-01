@@ -338,7 +338,7 @@ function fillSummary(data) {
     `Date: ${data.date || "-"} ${data.time || ""}`.trim()
   ].join("\n");
 
-  const whatsapp = `https://wa.me/351916261117?text=${encodeURIComponent(summary)}`;
+  const whatsapp = `https://wa.me/351937862685?text=${encodeURIComponent(summary)}`;
   const requestLink = document.getElementById("request-link");
   requestLink.href = whatsapp;
   requestLink.textContent = text.request;

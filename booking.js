@@ -1,32 +1,20 @@
-const pricing = {
-  baseFare: 12,
-  perKm: 1.35,
-  minimumFare: 22,
-  airportSurcharge: 6,
-  nightSurcharge: 5,
-  extraPassengerFee: 4
-};
-
 const bookingContent = {
   en: {
-    loading: "Calculating route and estimated fare...",
-    error: "We could not calculate this route right now. Please check the addresses or contact us directly by WhatsApp.",
-    readyTitle: "Estimated journey",
-    emptyTitle: "Route estimate",
-    emptyText: "Fill in the trip details to calculate distance, duration and estimated price before booking.",
-    estimateLabel: "Estimated total",
+    loading: "Calculating route details...",
+    error: "We could not find this route right now. Try a more complete address or contact us directly by WhatsApp.",
+    readyTitle: "Journey details",
+    emptyTitle: "Route details",
+    emptyText: "Fill in the trip details to calculate the route and send the request by WhatsApp.",
     distance: "Distance",
     duration: "Estimated time",
-    pricingModel: "Pricing model",
     tripType: "Trip type",
     contact: "Contact number",
-    fareRule: `Base fare €${pricing.baseFare} + €${pricing.perKm.toFixed(2)}/km`,
-    night: "Night supplement after 21:00 may apply",
-    airport: "Airport fee included",
     passengers: "Passengers",
     date: "Date",
-    request: "Request this transfer on WhatsApp",
-    note: "This is a clear estimate based on the real driving route. Final confirmation is sent by message before the pickup.",
+    routeFound: "Route found",
+    routeHelp: "We calculate the route first and confirm the service details by message.",
+    request: "Send this transfer request on WhatsApp",
+    note: "The route was found successfully. Final confirmation is always sent by message before pickup.",
     types: {
       city: "City transfer",
       airport: "Airport transfer",
@@ -34,24 +22,21 @@ const bookingContent = {
     }
   },
   pt: {
-    loading: "A calcular rota e valor estimado...",
-    error: "Não foi possível calcular esta rota agora. Verifique as moradas ou contacte diretamente por WhatsApp.",
-    readyTitle: "Viagem estimada",
-    emptyTitle: "Estimativa da rota",
-    emptyText: "Preencha os detalhes da viagem para calcular distância, duração e valor estimado antes da reserva.",
-    estimateLabel: "Total estimado",
+    loading: "A calcular os detalhes da rota...",
+    error: "Não foi possível encontrar esta rota agora. Tente uma morada mais completa ou contacte diretamente por WhatsApp.",
+    readyTitle: "Detalhes da viagem",
+    emptyTitle: "Detalhes da rota",
+    emptyText: "Preencha os dados da viagem para calcular a rota e enviar o pedido por WhatsApp.",
     distance: "Distância",
     duration: "Tempo estimado",
-    pricingModel: "Modelo de preço",
     tripType: "Tipo de serviço",
     contact: "Número de contacto",
-    fareRule: `Taxa base €${pricing.baseFare} + €${pricing.perKm.toFixed(2)}/km`,
-    night: "Pode aplicar suplemento noturno após as 21:00",
-    airport: "Inclui taxa de aeroporto",
     passengers: "Passageiros",
     date: "Data",
-    request: "Pedir este transfer por WhatsApp",
-    note: "Esta é uma estimativa clara baseada na rota real de condução. A confirmação final é enviada por mensagem antes da recolha.",
+    routeFound: "Rota encontrada",
+    routeHelp: "Primeiro calculamos a rota e depois confirmamos os detalhes do serviço por mensagem.",
+    request: "Enviar este pedido por WhatsApp",
+    note: "A rota foi encontrada com sucesso. A confirmação final é sempre enviada por mensagem antes da recolha.",
     types: {
       city: "Transfer urbano",
       airport: "Transfer aeroporto",
@@ -59,24 +44,21 @@ const bookingContent = {
     }
   },
   fr: {
-    loading: "Calcul de l'itinéraire et du tarif estimé...",
-    error: "Impossible de calculer cet itinéraire pour le moment. Vérifiez les adresses ou contactez-nous directement par WhatsApp.",
-    readyTitle: "Trajet estimé",
-    emptyTitle: "Estimation de l'itinéraire",
-    emptyText: "Renseignez les détails du trajet pour calculer la distance, la durée et le tarif estimé avant la réservation.",
-    estimateLabel: "Total estimé",
+    loading: "Calcul des détails de l'itinéraire...",
+    error: "Impossible de trouver cet itinéraire pour le moment. Essayez une adresse plus complète ou contactez-nous directement sur WhatsApp.",
+    readyTitle: "Détails du trajet",
+    emptyTitle: "Détails de l'itinéraire",
+    emptyText: "Renseignez les détails du trajet pour calculer l'itinéraire et envoyer la demande sur WhatsApp.",
     distance: "Distance",
     duration: "Durée estimée",
-    pricingModel: "Modèle tarifaire",
     tripType: "Type de service",
     contact: "Numéro de contact",
-    fareRule: `Tarif de base €${pricing.baseFare} + €${pricing.perKm.toFixed(2)}/km`,
-    night: "Supplément de nuit possible après 21h00",
-    airport: "Frais aéroport inclus",
     passengers: "Passagers",
     date: "Date",
-    request: "Demander ce transfert sur WhatsApp",
-    note: "Il s'agit d'une estimation claire basée sur l'itinéraire réel en voiture. La confirmation finale est envoyée par message avant la prise en charge.",
+    routeFound: "Itinéraire trouvé",
+    routeHelp: "Nous calculons d'abord l'itinéraire puis nous confirmons les détails du service par message.",
+    request: "Envoyer cette demande sur WhatsApp",
+    note: "L'itinéraire a bien été trouvé. La confirmation finale est toujours envoyée par message avant la prise en charge.",
     types: {
       city: "Transfert urbain",
       airport: "Transfert aéroport",
@@ -85,21 +67,29 @@ const bookingContent = {
   }
 };
 
+const addressAliases = {
+  airport: "Aeroporto Francisco Sa Carneiro, Porto, Portugal",
+  aeroporto: "Aeroporto Francisco Sa Carneiro, Porto, Portugal",
+  aeroport: "Aeroporto Francisco Sa Carneiro, Porto, Portugal",
+  opo: "Aeroporto Francisco Sa Carneiro, Porto, Portugal",
+  sao_bento: "Estacao de Sao Bento, Porto, Portugal",
+  são_bento: "Estacao de Sao Bento, Porto, Portugal",
+  ribeira: "Ribeira, Porto, Portugal",
+  clerigos: "Torre dos Clerigos, Porto, Portugal",
+  clérigos: "Torre dos Clerigos, Porto, Portugal",
+  bolhao: "Mercado do Bolhao, Porto, Portugal",
+  bolhão: "Mercado do Bolhao, Porto, Portugal",
+  casa_da_musica: "Casa da Musica, Porto, Portugal",
+  gaia: "Vila Nova de Gaia, Portugal",
+  matosinhos: "Matosinhos, Portugal"
+};
+
 function bookingLanguage() {
   return document.body.dataset.lang || "en";
 }
 
 function bookingText() {
   return bookingContent[bookingLanguage()] || bookingContent.en;
-}
-
-function formatCurrency(value) {
-  return new Intl.NumberFormat(bookingLanguage(), {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 2
-  }).format(value);
 }
 
 function formatDistance(km) {
@@ -116,36 +106,105 @@ function formatDuration(minutes) {
   return `${hours} h ${mins} min`;
 }
 
-function isNight(timeValue) {
-  if (!timeValue) {
-    return false;
+function setResultState(ready) {
+  const empty = document.querySelector(".result-empty");
+  const result = document.querySelector(".result-ready");
+  if (!empty || !result) {
+    return;
   }
-  const hour = Number(timeValue.split(":")[0]);
-  return hour >= 21 || hour < 7;
+
+  empty.classList.toggle("active", !ready);
+  result.classList.toggle("active", ready);
+}
+
+function setStatus(message) {
+  const status = document.getElementById("booking-status");
+  if (status) {
+    status.textContent = message;
+  }
+}
+
+function normalizeAddress(query) {
+  const trimmed = (query || "").trim();
+  if (!trimmed) {
+    return trimmed;
+  }
+
+  const loweredKey = trimmed
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\w\s]/g, " ")
+    .replace(/\s+/g, "_");
+
+  if (addressAliases[loweredKey]) {
+    return addressAliases[loweredKey];
+  }
+
+  const normalizedText = trimmed
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  if (normalizedText === "airport" || normalizedText === "aeroporto") {
+    return addressAliases.airport;
+  }
+
+  if (!/porto|gaia|matosinhos|douro|portugal/i.test(trimmed)) {
+    return `${trimmed}, Porto, Portugal`;
+  }
+
+  return trimmed;
+}
+
+function buildAddressCandidates(query) {
+  const base = normalizeAddress(query);
+  const candidates = [base];
+
+  if (!/portugal/i.test(base)) {
+    candidates.push(`${base}, Portugal`);
+  }
+
+  if (!/porto|gaia|matosinhos|douro/i.test(base)) {
+    candidates.push(`${base}, Porto`);
+    candidates.push(`${base}, Porto, Portugal`);
+  }
+
+  return [...new Set(candidates.filter(Boolean))];
 }
 
 async function geocodeAddress(query) {
-  const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=pt&q=${encodeURIComponent(query)}`;
-  const response = await fetch(url, {
-    headers: {
-      Accept: "application/json"
+  const candidates = buildAddressCandidates(query);
+
+  for (const candidate of candidates) {
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=pt&q=${encodeURIComponent(candidate)}`;
+    const response = await fetch(url, {
+      headers: {
+        Accept: "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      continue;
     }
-  });
 
-  if (!response.ok) {
-    throw new Error("Geocoding failed");
+    const results = await response.json();
+    if (!results.length) {
+      continue;
+    }
+
+    const best =
+      results.find((item) => /porto|gaia|matosinhos|maia|portugal/i.test(item.display_name)) ||
+      results[0];
+
+    return {
+      lat: Number(best.lat),
+      lon: Number(best.lon),
+      label: best.display_name
+    };
   }
 
-  const results = await response.json();
-  if (!results.length) {
-    throw new Error("Address not found");
-  }
-
-  return {
-    lat: Number(results[0].lat),
-    lon: Number(results[0].lon),
-    label: results[0].display_name
-  };
+  throw new Error("Address not found");
 }
 
 async function getDrivingRoute(start, end) {
@@ -167,54 +226,12 @@ async function getDrivingRoute(start, end) {
   };
 }
 
-function calculatePrice(distanceKm, tripType, passengers, tripTime) {
-  let total = pricing.baseFare + distanceKm * pricing.perKm;
-
-  if (tripType === "airport") {
-    total += pricing.airportSurcharge;
-  }
-
-  if (tripType === "douro") {
-    total += 12;
-  }
-
-  if (Number(passengers) > 4) {
-    total += pricing.extraPassengerFee;
-  }
-
-  if (isNight(tripTime)) {
-    total += pricing.nightSurcharge;
-  }
-
-  return Math.max(total, pricing.minimumFare);
-}
-
-function setResultState(ready) {
-  const empty = document.querySelector(".result-empty");
-  const result = document.querySelector(".result-ready");
-  if (!empty || !result) {
-    return;
-  }
-
-  empty.classList.toggle("active", !ready);
-  result.classList.toggle("active", ready);
-}
-
-function setStatus(message) {
-  const status = document.getElementById("booking-status");
-  if (status) {
-    status.textContent = message;
-  }
-}
-
 function fillSummary(data) {
   const text = bookingText();
   document.getElementById("result-title-ready").textContent = text.readyTitle;
-  document.getElementById("estimate-label").textContent = text.estimateLabel;
-  document.getElementById("estimate-price").textContent = formatCurrency(data.price);
+  document.getElementById("route-found-label").textContent = text.routeFound;
   document.getElementById("summary-distance").textContent = formatDistance(data.distanceKm);
   document.getElementById("summary-duration").textContent = formatDuration(data.durationMinutes);
-  document.getElementById("summary-pricing").textContent = text.fareRule;
   document.getElementById("summary-type").textContent = text.types[data.tripType];
   document.getElementById("summary-contact").textContent = data.phone;
   document.getElementById("summary-passengers").textContent = `${data.passengers}`;
@@ -224,10 +241,11 @@ function fillSummary(data) {
   const summary = [
     `Pickup: ${data.pickup}`,
     `Drop-off: ${data.dropoff}`,
-    `Distance: ${formatDistance(data.distanceKm)}`,
-    `Duration: ${formatDuration(data.durationMinutes)}`,
-    `Estimated price: ${formatCurrency(data.price)}`,
+    `Route distance: ${formatDistance(data.distanceKm)}`,
+    `Estimated duration: ${formatDuration(data.durationMinutes)}`,
+    `Trip type: ${text.types[data.tripType]}`,
     `Passengers: ${data.passengers}`,
+    `Contact: ${data.phone}`,
     `Date: ${data.date || "-"} ${data.time || ""}`.trim()
   ].join("\n");
 
@@ -241,12 +259,9 @@ function prepareStaticTexts() {
   const text = bookingText();
   document.getElementById("result-title-empty").textContent = text.emptyTitle;
   document.getElementById("result-empty-text").textContent = text.emptyText;
-  document.getElementById("pricing-rule").textContent = text.fareRule;
-  document.getElementById("pricing-night").textContent = text.night;
-  document.getElementById("pricing-airport").textContent = text.airport;
+  document.getElementById("route-help").textContent = text.routeHelp;
   document.getElementById("label-distance").textContent = text.distance;
   document.getElementById("label-duration").textContent = text.duration;
-  document.getElementById("label-pricing").textContent = text.pricingModel;
   document.getElementById("label-type").textContent = text.tripType;
   document.getElementById("label-contact").textContent = text.contact;
   document.getElementById("label-passengers").textContent = text.passengers;
@@ -267,7 +282,6 @@ async function handleBookingSubmit(event) {
     const start = await geocodeAddress(data.pickup);
     const end = await geocodeAddress(data.dropoff);
     const route = await getDrivingRoute(start, end);
-    const price = calculatePrice(route.distanceKm, data.tripType, data.passengers, data.time);
 
     fillSummary({
       pickup: data.pickup,
@@ -278,8 +292,7 @@ async function handleBookingSubmit(event) {
       time: data.time,
       phone: data.phone,
       distanceKm: route.distanceKm,
-      durationMinutes: route.durationMinutes,
-      price
+      durationMinutes: route.durationMinutes
     });
 
     setResultState(true);

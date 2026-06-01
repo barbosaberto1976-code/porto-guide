@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Réserver un Transfert à Porto | Calcul d'Itinéraire et Tarif</title><meta name="description" content="Calculez un transfert à Porto sur la base d'un itinéraire réel et envoyez la demande sur WhatsApp."><link rel="stylesheet" href="styles.css"></head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Réserver un Transfert à Porto | Détails d'Itinéraire et Demande WhatsApp</title><meta name="description" content="Calculez les détails d'itinéraire d'un transfert à Porto et envoyez la demande sur WhatsApp."><link rel="stylesheet" href="styles.css"></head>
 <body data-lang="fr">
 <header class="site-header"><div class="container nav-row"><a class="brand" href="fr.html"><span class="brand-label">Guide de Porto</span><span class="brand-name">Réserver un trajet</span></a><nav class="nav-links"><a href="fr.html">Accueil</a><a href="fr-places.html">Visites</a><a href="fr-restaurants.html">Restaurants</a><a href="fr-douro-wine.html">Douro et vin</a><a href="fr-transfers.html">Transferts</a><a class="active" href="fr-booking.html">Réserver</a></nav><div class="lang-switcher"><a href="booking.html">EN</a><a href="pt-booking.html">PT</a><a class="active" href="fr-booking.html">FR</a></div></div></header>
 <main>
-<section class="page-hero"><div class="container hero-panel"><div class="eyebrow">Estimation avant réservation</div><h1>Calculer un transfert à partir d'un <span>itinéraire réel</span>.</h1><p class="lead">Indiquez le départ et l'arrivée, choisissez le type de service et obtenez une estimation plus claire avant de contacter le chauffeur.</p></div></section>
+<section class="page-hero"><div class="container hero-panel"><div class="eyebrow">Itinéraire avant réservation</div><h1>Vérifier l'<span>itinéraire</span> avant d'envoyer la demande.</h1><p class="lead">Indiquez le départ et l'arrivée, choisissez le type de service et calculez les détails du trajet avant de contacter le chauffeur.</p></div></section>
 <section class="section"><div class="container booking-layout">
   <div class="booking-box">
     <form id="booking-form">
@@ -19,31 +19,29 @@
         <div class="field"><label for="time">Heure</label><input id="time" name="time" type="time"></div>
       </div>
       <div class="field"><label for="phone">Numéro de contact</label><input id="phone" name="phone" type="tel" placeholder="+351 ..." required></div>
-      <p class="helper">Cette estimation utilise un service public d'itinéraires pour calculer la distance probable avant la confirmation finale sur WhatsApp.</p>
-      <button class="btn btn-primary" type="submit">Calculer l'estimation</button>
+      <p class="helper">Utilisez des lieux complets comme aéroport, hôtel, rue et ville. L'itinéraire est calculé avant la confirmation finale sur WhatsApp.</p>
+      <button class="btn btn-primary" type="submit">Calculer l'itinéraire</button>
       <p class="helper" id="booking-status" aria-live="polite"></p>
     </form>
   </div>
   <div class="result-box">
     <div class="result-empty active">
-      <h2 id="result-title-empty">Estimation de l'itinéraire</h2>
-      <p id="result-empty-text">Renseignez les détails du trajet pour calculer distance, durée et tarif estimé avant la réservation.</p>
-      <div class="note-box"><p id="pricing-rule">Tarif de base et prix par kilomètre.</p><p id="pricing-night"></p><p id="pricing-airport"></p></div>
+      <h2 id="result-title-empty">Détails de l'itinéraire</h2>
+      <p id="result-empty-text">Renseignez les détails du trajet pour calculer l'itinéraire et envoyer la demande sur WhatsApp.</p>
+      <div class="note-box"><p id="route-help">Nous calculons d'abord l'itinéraire puis nous confirmons les détails du service par message.</p></div>
     </div>
     <div class="result-ready">
-      <h2 id="result-title-ready">Trajet estimé</h2>
-      <p id="estimate-label">Total estimé</p>
-      <div class="estimate-price" id="estimate-price">€0</div>
+      <h2 id="result-title-ready">Détails du trajet</h2>
+      <p id="route-found-label">Itinéraire trouvé</p>
       <div class="summary-list">
         <div class="summary-item"><span id="label-distance">Distance</span><span id="summary-distance"></span></div>
         <div class="summary-item"><span id="label-duration">Durée estimée</span><span id="summary-duration"></span></div>
-        <div class="summary-item"><span id="label-pricing">Modèle tarifaire</span><span id="summary-pricing"></span></div>
         <div class="summary-item"><span id="label-type">Type de service</span><span id="summary-type"></span></div>
         <div class="summary-item"><span id="label-contact">Numéro de contact</span><span id="summary-contact"></span></div>
         <div class="summary-item"><span id="label-passengers">Passagers</span><span id="summary-passengers"></span></div>
         <div class="summary-item"><span id="label-date">Date</span><span id="summary-date"></span></div>
       </div>
-      <a class="btn btn-whatsapp" id="request-link" href="https://wa.me/351916261117" target="_blank" rel="noopener noreferrer">Demander ce transfert sur WhatsApp</a>
+      <a class="btn btn-whatsapp" id="request-link" href="https://wa.me/351916261117" target="_blank" rel="noopener noreferrer">Envoyer cette demande sur WhatsApp</a>
       <div class="note-box"><p id="result-note"></p></div>
     </div>
   </div>

@@ -443,6 +443,22 @@ h1 span,
   font: inherit;
 }
 
+.field select {
+  appearance: auto;
+  background-color: #2a2419;
+  color: var(--text);
+}
+
+.field select option {
+  background: #1b170f;
+  color: #f3eee4;
+}
+
+.field input[type="date"],
+.field input[type="time"] {
+  color-scheme: dark;
+}
+
 .field textarea {
   min-height: 110px;
   resize: vertical;
